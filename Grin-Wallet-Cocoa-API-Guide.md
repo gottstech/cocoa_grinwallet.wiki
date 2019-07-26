@@ -4,6 +4,34 @@ RECENT CHANGES:
 
 These APIs support IOS ObjectC / Swift, and React-Native.
 
+# Grin Wallet Cocoa API Guide
+- [Wallet Initialization](#wallet-initialization)
+  - [Wallet Init](#1-wallet-init)
+  - [Get Wallet Mnemonic Phrases](#2-get-wallet-mnemonic-phrases)
+  - [Wallet Recovery from Mnemonic Phrases](#3-wallet-recovery-from-mnemonic-phrases)
+  - [Wallet Coins Restore from Chain](#4-wallet-coins-restore-from-chain-normally-after-a-recovery)
+- [Wallet Status Query](#wallet-status-query)
+  - [Query Wallet Balance](#1-query-wallet-balance)
+  - [Query Wallet Transactions](#2-query-wallet-transactions)
+  - [Query Single Transaction](#3-query-single-transaction)
+  - [Query Wallet Outputs](#4-query-wallet-coins-ie-utxounspent-outputs)
+- [Wallet Send and Receive](#wallet-send-and-receive)
+  - [Send by Http / Https](#1-send-by-http--https)
+  - [Send by Grin Relay](#2-send-by-grin-relay)
+  - [Cancel a Transaction](#3-cancel-a-transaction)
+  - [Listen to Receive the Transaction](#4-listen-to-receive-the-transaction)
+- [File Transaction](#file-transaction)
+  - [Create a File Transaction](#1-create-a-file-transaction)
+  - [Receive a File Transaction](#2-receive-a-file-transaction)
+  - [Finalize a File Transaction](#3-finalize-a-file-transaction)
+  - [Post a File Transaction](#4-post-a-file-transaction)
+- [Wallet Management](#wallet-management)
+  - [Check Password](#1-check-password)
+  - [Query Wallet Grin Relay Address](#2-query-wallet-address-grin-relay-bech32-address)
+  - [Query Wallet Mnemonic Phrases](#3-query-wallet-mnemonic-phrases)
+  - [Wallet Repair/Check](#4-wallet-repair-ie-a-wallet-check)
+  - [Query Current Block Height](#5-query-current-block-height)
+
 ## General Info
 
 ### Swift
@@ -218,7 +246,7 @@ const slate = await NativeModules.GrinBridge.txSend(JSON.stringify(walletState),
 ```
 
 #### 2. Send by [Grin Relay](https://github.com/gigglewallet/grinrelay)
-Same API as [[above|1-send-by-http--https]] except the `dest` parameter is a grin relay address string.
+Same API as [above](1-send-by-http--https) except the `dest` parameter is a grin relay address string.
 - React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L238-L239)
 ```Rust
 const slate2 = await NativeModules.GrinBridge.txSend(JSON.stringify(walletState),
@@ -239,11 +267,11 @@ func txCancel(state: String, txSlateId: String) -> Result<String, GrinWalletErro
 await NativeModules.GrinBridge.txCancel(JSON.stringify(walletState), slateId)
 ```
 
-#### 3. Listen to Receive the Transaction
+#### 4. Listen to Receive the Transaction
 
 Because it's too difficult or even impractical for a common mobile phone to listen on a socket for receiving the Grin transactions, in this grin wallet cocoa APIs, we get rid of the socket listening and use the open source [Grin Relay](https://github.com/gigglewallet/grinrelay) service for Grin transaction receiving.
 
-So, we only listen on the wallet's Grin Relay address. To query the Grin Relay address of current wallet, please refer the [[`address`|2-query-wallet-address-grin-relay-bech32-address]] API.
+So, we only listen on the wallet's Grin Relay address. To query the Grin Relay address of current wallet, please refer the [`address`](2-query-wallet-address-grin-relay-bech32-address) API.
 
 - Swift
 ```Swift
@@ -363,7 +391,7 @@ const address_string = await NativeModules.GrinBridge.address(JSON.stringify(wal
 ```
 
 #### 3. Query Wallet Mnemonic Phrases
-Listed [[above|2-get-wallet-mnemonic-phrases]] in the wallet initialization.
+Listed [above](2-get-wallet-mnemonic-phrases) in the wallet initialization.
 
 #### 4. Wallet Repair (i.e. a wallet check)
 - Swift
