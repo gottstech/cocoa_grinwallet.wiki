@@ -1,4 +1,4 @@
 - [[Home]]
-- [[Grin Wallet Cocoa API Guide|Grin-Wallet-Cocoa-API-Guide]]
-- [Wallet Address Specification](https://github.com/gigglewallet/grinrelay/wiki/Bech32-Grin-Relay-Address)
-- [Wallet Transaction Security on Grin Relay](https://github.com/gigglewallet/grinrelay/wiki/GrinRelay-Security-Specification)
+- [[Grin Wallet Cocoa API|Grin-Wallet-Cocoa-API-Guide]]
+- [Wallet Address Spec](https://github.com/gigglewallet/grinrelay/wiki/Bech32-Grin-Relay-Address)
+- [Grin Relay Security](https://github.com/gigglewallet/grinrelay/wiki/GrinRelay-Security-Specification)
