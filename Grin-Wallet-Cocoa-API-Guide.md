@@ -1,5 +1,6 @@
 RECENT CHANGES:
 
+* (17 Aug 2019) Update for v1.0.4
 * (26 Jul 2019) Creation for cocoa_grinwallet v1.0.x
 
 These APIs support IOS ObjectC / Swift, and React-Native.
@@ -31,6 +32,8 @@ These APIs support IOS ObjectC / Swift, and React-Native.
   - [Query Wallet Mnemonic Phrases](#3-query-wallet-mnemonic-phrases)
   - [Wallet Repair/Check](#4-wallet-repair-ie-a-wallet-check)
   - [Query Current Block Height](#5-query-current-block-height)
+  - [Change Password](#6-change-password)
+  - [Query 6-Code Relay Address](#7-relay-6-code-address-query)
 
 ## General Info
 
@@ -122,7 +125,7 @@ func walletInit(state: String, password: String, is_12_phrases: Bool) -> Result<
 ```objective-c
 (NSString*)walletInit:(NSString*)state password:(NSString*)password is_12_phrases:(BOOL)is_12_phrases 
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L45)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L79)
 ```Rust
 NativeModules.GrinBridge.walletInit(JSON.stringify(walletState), walletState.password, false)
 ```
@@ -136,7 +139,7 @@ func walletPhrase(state: String) -> Result<String, GrinWalletError>
 ```objective-c
 (NSString*)walletPhrase:(NSString*)state
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L48)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L82)
 ```Rust
 const wallet1Mnemonic = await NativeModules.GrinBridge.walletPhrase(JSON.stringify(walletState))
 ```
@@ -150,7 +153,7 @@ func walletRecovery(state: String, phrase: String) -> Result<String, GrinWalletE
 ```objective-c
 (NSString*)walletRecovery:(NSString*)state phrase:(NSString*)phrase
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L74)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L157)
 ```Rust
 NativeModules.GrinBridge.walletRecovery(JSON.stringify(walletState), mnemonic)
 ```
@@ -164,7 +167,7 @@ func walletRestore(state: String, startIndex: UInt64, batchSize: UInt64) -> Resu
 ```objective-c
 (NSString*)walletRestore:(NSString*)state startIndex:(uint64_t)startIndex batchSize:(uint64_t)batchSize
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L99)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L166-L184)
 ```Rust
 NativeModules.GrinBridge.walletRestore(JSON.stringify(walletState), startIndex, batchSize)
 ```
@@ -180,7 +183,7 @@ func balance(state: String) -> Result<String, GrinWalletError>
 ```objective-c
 (NSString*)balance:(NSString*)state
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L117)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L187-L198)
 ```Rust
 NativeModules.GrinBridge.balance(JSON.stringify(walletState))
 ```
@@ -194,7 +197,7 @@ func txsGet(state: String) -> Result<String, GrinWalletError>
 ```objective-c
 (NSString*)txsGet:(NSString*)state
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L146)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L218-L229)
 ```Rust
 const data = await NativeModules.GrinBridge.txsGet(JSON.stringify(walletState))
 ```
@@ -208,7 +211,7 @@ func txGet(_ state: String, txSlateId: String) -> Result<String, GrinWalletError
 ```objective-c
 (NSString*)txGet:(NSString*)state txSlateId:(NSString*)txSlateId
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L164)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L236-L247)
 ```Rust
 const data = await NativeModules.GrinBridge.txGet(JSON.stringify(walletState), slateId)
 ```
@@ -222,7 +225,7 @@ func outputsGet(state: String) -> Result<String, GrinWalletError>
 ```objective-c
 (NSString*)outputsGet:(NSString*)state
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L197)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L269-L279)
 ```Rust
 const data = await NativeModules.GrinBridge.outputsGet(JSON.stringify(walletState))
 ```
@@ -239,7 +242,7 @@ func txSend(_ state: String, amount: UInt64, selectionStrategy: String, message:
 ```objective-c
 (NSString*)txSend:(NSString*)state amount:(uint64_t)amount selectionStrategy:(NSString*)selectionStrategy message:(NSString*)message targetSlateVersion:(int64_t)targetSlateVersion dest:(NSString*)dest
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L214-L215)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L286-L296)
 ```Rust
 const slate = await NativeModules.GrinBridge.txSend(JSON.stringify(walletState),
                     10000000, 'smallest', 'a user message', -1, 'http://sga.grin.icu:13415')
@@ -247,7 +250,7 @@ const slate = await NativeModules.GrinBridge.txSend(JSON.stringify(walletState),
 
 #### 2. Send by [Grin Relay](https://github.com/gigglewallet/grinrelay)
 Same API as [above](1-send-by-http--https) except the `dest` parameter is a grin relay address string.
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L238-L239)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L312-L322)
 ```Rust
 const slate2 = await NativeModules.GrinBridge.txSend(JSON.stringify(walletState),
                   10000000, 'smallest', 'a user message', -1, 'tn1-qgfaqdqy-vm8ryd2k6zfp6cm-359cs4gnudxhljm-d0v38yut4u9r7rg-93d4jp')
@@ -262,7 +265,7 @@ func txCancel(state: String, txSlateId: String) -> Result<String, GrinWalletErro
 ```objective-c
 (NSString*)txCancel:(NSString*)state txSlateId:(NSString*)txSlateId
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L185)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L257-L263)
 ```Rust
 await NativeModules.GrinBridge.txCancel(JSON.stringify(walletState), slateId)
 ```
@@ -281,7 +284,7 @@ func listen(_ state: String) -> Result<String, GrinWalletError>
 ```objective-c
 (NSString*)listen:(NSString*)state
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L53)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L85-L87)
 ```Rust
 NativeModules.GrinBridge.listen(JSON.stringify(walletState))
 ```
@@ -301,7 +304,7 @@ func txCreate(state: String, amount: UInt64, selectionStrategy: String, message:
 ```objective-c
 (NSString*)txCreate:(NSString*)state amount:(uint64_t)amount selectionStrategy:(NSString*)selectionStrategy message:(NSString*)message targetSlateVersion:(int64_t)targetSlateVersion
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L257)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L204-L212)
 ```Rust
 await NativeModules.GrinBridge.txCreate(JSON.stringify(walletState), 10000000, 'smallest', 'a user message', -1)
 ```
@@ -319,7 +322,7 @@ func txReceive(state: String, slateFilePath: String, message: String) -> Result<
 ```objective-c
 (NSString*)txReceive:(NSString*)state slateFilePath:(NSString*)slateFilePath message:(NSString*)message
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L305)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L367-L383)
 ```Rust
 await NativeModules.GrinBridge.txReceive(JSON.stringify(wallet3State), fileName, 'a receive message')
 ```
@@ -337,7 +340,7 @@ func txFinalize(state: String, slateFilePath: String) -> Result<String, GrinWall
 ```objective-c
 (NSString*)txFinalize:(NSString*)state slateFilePath:(NSString*)slateFilePath
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L327)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L389-L405)
 ```Rust
 await NativeModules.GrinBridge.txFinalize(JSON.stringify(walletState), fileName)
 ```
@@ -355,7 +358,7 @@ func txPost(state: String, txSlateId: String) -> Result<String, GrinWalletError>
 ```objective-c
 (NSString*)txPost:(NSString*)state txSlateId:(NSString*)txSlateId
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L347)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L409-L415)
 ```Rust
 await NativeModules.GrinBridge.txPost(JSON.stringify(walletState), slateId)
 ```
@@ -371,7 +374,7 @@ func checkPassword(state:String, password: String) -> Result<String, GrinWalletE
 ```objective-c
 (NSString*)checkPassword:(NSString*)state password:(NSString*)password
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L394)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L119-L138)
 ```Rust
 NativeModules.GrinBridge.checkPassword(JSON.stringify(walletState), 'my-wallet-password')
 ```
@@ -379,15 +382,15 @@ NativeModules.GrinBridge.checkPassword(JSON.stringify(walletState), 'my-wallet-p
 #### 2. Query Wallet Address (Grin Relay [Bech32 Address](https://github.com/gigglewallet/grinrelay/wiki/Bech32-Grin-Relay-Address))
 - Swift
 ```Swift
-func address(_ state: String) -> Result<String, GrinWalletError> 
+func myRelayAddress(_ state: String) -> Result<String, GrinWalletError> 
 ```
 - ObjectC
 ```objective-c
-(NSString*)address:(NSString*)state
+(NSString*)myRelayAddress:(NSString*)state
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L56)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L89-L92)
 ```Rust
-const address_string = await NativeModules.GrinBridge.address(JSON.stringify(walletState))
+const address_string = await NativeModules.GrinBridge.myRelayAddress(JSON.stringify(walletState))
 ```
 
 #### 3. Query Wallet Mnemonic Phrases
@@ -402,7 +405,7 @@ func walletRepair(state: String, startIndex: UInt64, batchSize: UInt64, updateOu
 ```objective-c
 (NSString*)walletRepair:(NSString*)state startIndex:(uint64_t)startIndex batchSize:(uint64_t)batchSize updateOutputs:(BOOL)updateOutputs
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L373)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L421-L444)
 ```Rust
 NativeModules.GrinBridge.walletRepair(JSON.stringify(result), startIndex, batchSize, updateOutputs)
 ```
@@ -410,13 +413,41 @@ NativeModules.GrinBridge.walletRepair(JSON.stringify(result), startIndex, batchS
 #### 5. Query Current Block Height
 - Swift
 ```Swift
-func height(_ state: String) -> Result<String, GrinWalletError>
+func height(state: String) -> Result<String, GrinWalletError>
 ```
 - ObjectC
 ```objective-c
 (NSString*)height:(NSString*)state
 ```
-- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L415)
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L95-L104)
 ```Rust
 NativeModules.GrinBridge.height(JSON.stringify(walletState))
+```
+
+#### 6. Change Password
+- Swift
+```Swift
+func changePassword(state:String, oldPassword: String, newPassword: String) -> Result<String, GrinWalletError>
+```
+- ObjectC
+```objective-c
+(NSString*)changePassword:(NSString*)state oldPassword:(NSString*)oldPassword  newPassword:(NSString*)newPassword
+```
+- React-Native call example:
+```Rust
+NativeModules.GrinBridge.changePassword(JSON.stringify(walletState), oldPassword, newPassword)
+```
+
+#### 7. Relay 6-Code Address Query
+- Swift
+```Swift
+func relayAddressQuery(state: String, sixCode: String) -> Result<String, GrinWalletError>
+```
+- ObjectC
+```objective-c
+(NSString*)relayAddressQuery:(NSString*)state sixCode:(NSString*)sixCode
+```
+- React-Native call [example](https://github.com/gigglewallet/giggle/blob/grinwallet-api-demo/react-native-wallet/App.js#L107-L116)
+```Rust
+NativeModules.GrinBridge.relayAddressQuery(JSON.stringify(walletState), '5rq8yz')
 ```
